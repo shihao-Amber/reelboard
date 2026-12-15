@@ -1,0 +1,26 @@
+# generated at runtime
+/data/*
+!/data/.gitkeep
+/projects/*
+!/projects/.gitkeep
+
+# local temporary files / tools
+/.tmp/
+/tools/
+*.reelboard.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

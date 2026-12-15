@@ -1,0 +1,2 @@
+# Optional: local transcription for `python reelboard.py scan ... --whisper small`
+faster-whisper>=1.0

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReelBoard · 素材台</title>
+  <meta name="description" content="ReelBoard 把视频素材变成可视化的缩略图带和时间线粗剪，并导出 AI 可读的剪辑决策表（EDL）。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="34" height="34">
+          <rect x="2" y="5" width="28" height="22" rx="5" fill="currentColor" opacity=".14"/>
+          <rect x="6.5" y="9.5" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M13 12.2v7.6L19 16l-6-3.8z" fill="currentColor"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>ReelBoard <span>素材台</span></h1>
+        <p>给人和 AI 共用的剪辑决策台</p>
+      </div>
+    </div>
+
+    <div class="project-field">
+      <label for="projectName">项目</label>
+      <input id="projectName" value="我的粗剪" maxlength="120" autocomplete="off" spellcheck="false" aria-label="项目名称">
+    </div>
+
+    <div class="top-actions">
+      <span id="saveStatus" class="save-status" data-kind="loading"><i></i><span>读取中…</span></span>
+      <button id="importBtn" class="btn ghost" type="button" title="导入之前导出的 EDL / 项目 JSON">导入</button>
+      <button id="exportBtn" class="btn primary" type="button" title="把当前时间线导出为 EDL JSON">导出 EDL</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="library" aria-label="素材库">
+      <div class="library-head">
+        <div>
+          <h2>素材库</h2>
+          <p id="libraryMeta" class="muted">正在读取素材索引…</p>
+        </div>
+        <div class="filters">
+          <label class="search-box">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12.4 12.4 17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input id="search" type="search" placeholder="搜索文件名 / 台词" autocomplete="off" aria-label="搜索素材">
+          </label>
+          <select id="sort" aria-label="排序方式">
+            <option value="date">最新优先</option>
+            <option value="name">按名称</option>
+            <option value="duration">按时长</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="clipList" class="clip-list"></div>
+
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <rect x="4" y="12" width="56" height="40" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M26 24v16l14-8-14-8z" fill="currentColor" opacity=".7"/>
+            <path d="M4 22h10M4 42h10M50 22h10M50 42h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+          </svg>
+        </div>
+        <h3>还没有素材索引</h3>
+        <p id="emptyReason">先扫描一个存放视频的文件夹，然后刷新本页。</p>
+        <pre><code>python reelboard.py scan "你的素材目录"
+python reelboard.py serve</code></pre>
+        <p class="muted">也可以一步完成：<code>python reelboard.py run "你的素材目录"</code></p>
+      </div>
+
+      <p class="hint-line">
+        <span>在底部的波形轨道上<strong>拖动框选</strong>区间，单击预览该位置；选好后加入右侧时间线。</span>
+        <a href="https://github.com/shihao-Amber/reelboard/issues" target="_blank" rel="noreferrer">提需求 / 反馈 ↗</a>
+      </p>
+    </section>
+
+    <aside class="timeline-panel" aria-label="时间线">
+      <div class="timeline-head">
+        <div>
+          <h2>时间线 <span id="timelineCount" class="count-badge">0</span></h2>
+          <p id="timelineMeta" class="muted">顺序就是成片顺序</p>
+        </div>
+        <button id="clearBtn" class="btn ghost small" type="button" title="清空时间线" disabled>清空</button>
+      </div>
+
+      <div id="timelineList" class="timeline-list" hidden></div>
+      <div id="timelineEmpty" class="timeline-empty">
+        <div class="empty-mark" aria-hidden="true">+</div>
+        <p>还没有片段</p>
+        <span>在左侧拖选一段素材，再点“加入时间线”</span>
+      </div>
+
+      <div class="timeline-foot">
+        <div class="total-row">
+          <span>总时长</span>
+          <strong id="timelineTotal">0:00.0</strong>
+        </div>
+        <button id="playAllBtn" class="btn primary wide" type="button" disabled>▶ 预览时间线</button>
+        <p class="muted small">自动保存到 <code>projects/current.json</code></p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="player" class="player" hidden>
+    <div class="player-head">
+      <div class="player-titles">
+        <strong id="playerTitle">预览</strong>
+        <span id="playerInfo" class="muted"></span>
+      </div>
+      <button id="playerClose" class="icon-btn" type="button" title="关闭预览 (Esc)" aria-label="关闭预览">×</button>
+    </div>
+    <video id="video" controls playsinline preload="metadata"></video>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input id="fileInput" type="file" accept="application/json,.json" hidden>
+
+  <noscript><p class="noscript">ReelBoard 需要启用 JavaScript 才能显示素材库。</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
