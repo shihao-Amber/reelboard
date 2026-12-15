@@ -163,14 +163,19 @@ docs/screenshot.png         界面演示截图（合成演示素材）
 
 ## 路线图
 
-- [ ] **剪映草稿导出**：把 EDL 转成剪映工程，在剪映时间线里继续精修（当前最优先）
-- [ ] **EDL → 成片渲染**：按 items 用 ffmpeg 拼接、字幕、配乐音量 ducking、转场，支持多版输出
-- [ ] **镜头切分与自动标签**：PySceneDetect / 视觉模型做镜头边界、场景描述，按内容找画面
-- [ ] **风格规则库与多版本**：把吐槽沉淀成 `style.md`，让 agent 出 A/B/C 方案并解释改动
-- [ ] **转写与素材库体验**：Whisper 断点续转 / 进度 / 字幕编辑；虚拟滚动、批量选择、缩略图密度切换
-- [ ] **更稳的预览**：为浏览器不支持的格式自动生成代理转码
+需求与验收标准都在 GitHub Issues 中维护，按优先级大致为：
 
-具体需求和验收标准都在 GitHub Issues 里维护；欢迎用 Issue 模板提需求。
+- [ ] **[#1 剪映草稿导出](https://github.com/shihao-Amber/reelboard/issues/1)**：把 EDL 转成剪映工程，在剪映时间线里继续精修（当前最优先）
+- [ ] **[#2 EDL → 成片渲染](https://github.com/shihao-Amber/reelboard/issues/2)**：按 items 用 ffmpeg 拼接、字幕、配乐音量 ducking、转场，支持多版输出
+- [ ] **[#3 镜头切分与自动标签](https://github.com/shihao-Amber/reelboard/issues/3)**：PySceneDetect / 视觉模型做镜头边界、场景描述，按内容找画面
+- [ ] **[#4 风格规则库与多版本](https://github.com/shihao-Amber/reelboard/issues/4)**：把吐槽沉淀成 `style.md`，让 agent 出 A/B/C 方案并解释改动
+- [ ] **[#5 转写体验](https://github.com/shihao-Amber/reelboard/issues/5)**：Whisper 进度 / 断点续转 / 页面内校对
+- [ ] **[#6 素材库体验](https://github.com/shihao-Amber/reelboard/issues/6)**：虚拟滚动、批量选择、缩略图密度切换
+- [ ] **[#7 CI 与 PR 模板](https://github.com/shihao-Amber/reelboard/issues/7)**：接入 GitHub Actions（当前推送令牌缺少 workflow 权限）
+- [ ] **[#8 外部修改冲突处理](https://github.com/shihao-Amber/reelboard/issues/8)**：页面与 agent 同时修改 `projects/current.json` 时的检测与合并
+- [ ] **[#9 预览代理转码](https://github.com/shihao-Amber/reelboard/issues/9)**：为浏览器不兼容格式生成低码率预览代理
+
+欢迎用 Issue 模板提新需求。
 
 ## 已知限制
 
@@ -194,7 +199,7 @@ python -m py_compile reelboard.py reelboard_core/*.py
 
 - 所有需求和缺陷先在 **Issues** 里建条目（已提供模板）；
 - 改动走分支 + PR，PR 关联 Issue；
-- `main` 保持可运行；合并前在本地跑 Python 测试和前端语法检查（CI workflow 待接入，见 Issues）；
+- `main` 保持可运行；合并前在本地跑 Python 测试和前端语法检查（CI workflow 待接入，见 [#7](https://github.com/shihao-Amber/reelboard/issues/7)）；
 - 这个项目会同时由你和 Codex 等 agent 维护，agent 可以直接读取 [AGENTS.md](AGENTS.md) 后接任务。
 
 仓库地址：<https://github.com/shihao-Amber/reelboard>

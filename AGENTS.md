@@ -172,7 +172,7 @@ python -m py_compile reelboard.py reelboard_core/*.py
 - 改动 `scanner.py` 的解析/收集/字幕逻辑：在 `tests/test_scanner.py` 加用例。
 - 改动 HTTP 路由、Range、校验：在 `tests/test_server.py` 加用例。
 - 改动前端交互：用 `python reelboard.py run <一个小素材目录>` 手动验证至少这些流程：拖选 → 加入时间线 → 重排 → 预览 → 刷新后恢复 → 导出/导入 → 搜索。条件允许时用真实浏览器自动化再跑一遍。仓库内没有浏览器测试依赖，这是有意的。
-- 目前 GitHub Actions CI workflow 尚未接入（推送 workflow 文件需要额外的 `workflow` 权限，见 Issues）；提交前请在本地运行上面的检查。
+- 目前 GitHub Actions CI workflow 尚未接入（推送 workflow 文件需要额外的 `workflow` 权限，见 Issue #7）；提交前请在本地运行上面的检查。
 
 ## 路线图 / 可以接的任务
 
