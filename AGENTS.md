@@ -27,6 +27,9 @@ python reelboard.py run "D:\你的素材目录" --no-open
 # 分步
 python reelboard.py scan "D:\你的素材目录"
 python reelboard.py serve --no-open
+
+# Windows 也可以用批处理入口；它会依次尝试 .venv、py -3、DSH runtime Python 和系统 Python
+reelboard.cmd run "D:\你的素材目录"
 ```
 
 Windows 上如果装了剪映专业版，`scanner.find_ffmpeg()` 会自动复用剪映自带的 ffmpeg（可能没有 ffprobe，代码有解析 `ffmpeg -i` 的兜底）。也可用 `--ffmpeg` / 环境变量 `REELBOARD_FFMPEG` 指定。页面默认在 `http://127.0.0.1:8765/`；未显式传 `--port` 且端口被占用时自动尝试后面的端口。
@@ -42,6 +45,7 @@ python reelboard.py scan "D:\素材" --whisper small --language zh
 
 ```
 reelboard.py                     CLI: scan / serve / run
+reelboard.cmd                    Windows 启动包装（自动找 Python，支持无 PATH 的 DSH runtime）
 reelboard_core/
   scanner.py                     扫描、ffmpeg 探测、接触表、波形、字幕解析、index.json
   server.py                      本地 HTTP 服务、Range 流媒体、项目 API

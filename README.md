@@ -40,11 +40,17 @@ ReelBoard 的做法：
 > Windows 上如果装了剪映专业版，ReelBoard 会自动复用剪映自带的 ffmpeg，不用单独安装。其他系统请先安装 ffmpeg（或通过 `--ffmpeg` / 环境变量 `REELBOARD_FFMPEG` 指定）。
 
 ```powershell
-# 一步扫描并启动网页
+# 一步扫描并启动网页（Windows 也可以用 reelboard.cmd，它会自动寻找 Python）
 python reelboard.py run "D:\你的素材目录"
 ```
 
 浏览器会自动打开（默认 `http://127.0.0.1:8765/`）。如果默认端口被占用且没有显式指定 `--port`，会自动尝试后面的端口，终端会打印实际地址。
+
+Windows 上可以直接用批处理入口，省得处理 Python PATH：
+
+```powershell
+reelboard.cmd run "D:\你的素材目录"
+```
 
 也可以分两步：
 
@@ -147,6 +153,7 @@ agent 只要读两个文件就能接手：
 
 ```text
 reelboard.py                CLI 入口：scan / serve / run
+reelboard.cmd               Windows 启动入口（自动寻找 Python）
 reelboard_core/
   scanner.py                扫描、ffmpeg 探测、接触表、波形、字幕解析、index.json
   server.py                 本地 HTTP 服务、Range 流媒体、项目 API
